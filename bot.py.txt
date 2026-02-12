@@ -1,0 +1,61 @@
+import random
+import datetime
+from openai import OpenAI
+
+client = OpenAI(api_key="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")
+
+# 今日の曜日取得
+weekday = datetime.datetime.now().weekday()
+
+# 曜日別テーマ
+weekday_themes = {
+    0: "仕事の始め方（月曜）",
+    1: "集中力（火曜）",
+    2: "人間関係（水曜）",
+    3: "時間管理（木曜）",
+    4: "お金の考え方（金曜）",
+    5: "習慣づくり（土曜）",
+    6: "心を整える（日曜）"
+}
+
+theme = weekday_themes.get(weekday, "生活の知恵")
+
+# 朝か夜か判定
+hour = datetime.datetime.now().hour
+
+if 5 <= hour < 12:
+    time_mode = "朝"
+    tone_instruction = "前向きでやる気が出る内容にする"
+else:
+    time_mode = "夜"
+    tone_instruction = "優しく包み込むような内容にする"
+
+prompt = f"""
+あなたは優しいおじいちゃん博士です。
+
+テーマ：{theme}
+投稿時間帯：{time_mode}
+
+条件：
+・日本語
+・博士口調(～じゃろ）
+・120文字以内
+・改行は最大2回
+・絵文字なし
+・{tone_instruction}
+・最後に一言締める
+"""
+
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[{"role": "user", "content": prompt}],
+    temperature=0.9
+)
+
+text = response.choices[0].message.content.strip()
+
+if len(text) > 140:
+    text = text[:140]
+
+print(f"今日の博士の一言\n")
+print(text)
