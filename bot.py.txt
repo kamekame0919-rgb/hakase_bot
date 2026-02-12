@@ -1,8 +1,8 @@
-import random
-import datetime
+import os
 from openai import OpenAI
 
-client = OpenAI(api_key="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")
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
 
 # 今日の曜日取得
 weekday = datetime.datetime.now().weekday()
@@ -59,3 +59,4 @@ if len(text) > 140:
 
 print(f"今日の博士の一言\n")
 print(text)
+
